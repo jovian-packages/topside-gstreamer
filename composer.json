@@ -1,22 +1,21 @@
 {
-    "name": "jovian/venusian-gstreamer",
-    "description": "A media player for Venusian on GStreamer: one playbin drawing into the video sink its owner names, through ext-gstreamer.",
-    "version": "0.11.3",
+    "name": "jovian/topside-gstreamer",
+    "description": "GStreamer sound and video playback for Venusian Topside (A VenusianPHP Framework)",
+    "version": "0.12.0",
     "type": "library",
     "keywords": [
         "framework",
         "venusian",
+        "topside",
         "media",
         "video",
-        "gstreamer",
-        "linux",
-        "macos"
+        "gstreamer"
     ],
     "license": "MIT",
-    "homepage": "https://venusian.projectsaturnstudios.com/ecosystem/jovian/venusian-gstreamer/0.11.x",
+    "homepage": "https://venusian.projectsaturnstudios.com/ecosystem/jovian/topside-gstreamer/0.12.x",
     "support": {
-        "issues": "https://github.com/jovian-packages/venusian-gstreamer/issues",
-        "source": "https://github.com/jovian-packages/venusian-gstreamer"
+        "issues": "https://github.com/jovian-packages/topside-gstreamer/issues",
+        "source": "https://github.com/jovian-packages/topside-gstreamer"
     },
     "authors": [
         {
@@ -26,14 +25,21 @@
     ],
     "require": {
         "php": "~8.4.27||^8.5.12",
-        "ext-gstreamer": "^0.11.3"
+        "ext-gstreamer": "^0.12.0",
+        "venusian-surface/contracts": "^0.12.0",
+        "venusian-surface/media": "^0.12.0",
+        "venusian-voyager/contracts": "^0.12.0",
+        "venusian-voyager/nuts-and-bolts": "^0.12.0"
     },
     "require-dev": {
-        "pestphp/pest": "^4"
+        "ext-posi": "^0.12.0",
+        "pestphp/pest": "^5",
+        "venusian/framework": "^0.12.0",
+        "venusian/topside": "^0.12.0"
     },
     "autoload": {
         "psr-4": {
-            "Jovian\\Media\\Gstreamer\\": "src/"
+            "Jovian\\Media\\GStreamer\\": "src/"
         }
     },
     "config": {
@@ -44,7 +50,12 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.11.x-dev"
+            "dev-main": "0.12.x-dev"
+        },
+        "venusian": {
+            "providers": [
+                "Jovian\\Media\\GStreamer\\Providers\\GStreamerServiceProvider"
+            ]
         }
     },
     "minimum-stability": "dev",
