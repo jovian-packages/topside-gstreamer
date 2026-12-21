@@ -28,7 +28,7 @@ composer update --prefer-stable --no-interaction --no-progress
 php -d memory_limit=128M vendor/bin/pest --ci --fail-on-skipped
 ```
 
-Discard the copy after testing. The [five tests](../../tests/Unit/GStreamerPlayerTest.php) run with a real Topside event loop and no display. The one-second [H.264 and AAC clip](../../tests/Fixtures/red-then-blue.mp4) is red then blue. Tests check event order, retained frame contents, pause and seek, restart on loop, a missing file and a decoder failure. Deadlines bound waits. The sink may drop intermediate pictures.
+Discard the copy after testing. The [five tests](../../tests/Unit/GStreamerPlayerTest.php) run with a real Topside event loop and no display. The one-second [H.264 and AAC clip](../../tests/fixtures/red-then-blue.mp4) is red then blue. Tests check event order, retained frame contents, pause and seek, restart on loop, a missing file and a decoder failure. Deadlines bound waits. The sink may drop intermediate pictures.
 
 # CI
 

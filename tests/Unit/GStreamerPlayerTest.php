@@ -34,7 +34,7 @@ beforeEach(function () {
     ));
     (new MediaServiceProvider($app))->register();
     (new GStreamerServiceProvider($app))->register();
-    test()->clip = dirname(__DIR__).'/Fixtures/red-then-blue.mp4';
+    test()->clip = dirname(__DIR__).'/fixtures/red-then-blue.mp4';
 });
 
 afterEach(fn () => Media::close());
