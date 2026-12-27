@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-26
+
+* **0.12.1**: CI has three jobs, Sequoia, Noble Arm64 and Noble x86, each with all six PHPs. The extensions come from brew and apt. The suite passed on all six PHPs on a Mac; the Noble jobs have not run yet. [testing](runbooks/testing.md)
+
 ## 2026-12-21
 
 * **0.12.0** uses the [Topside media player](architecture/player.md). The [suite](runbooks/testing.md) checks decoded colours and events without a minimum frame count or platform-specific decoder text. Five tests passed locally on PHP 8.4.29, 8.5.14 and 8.6.1 with GStreamer 1.28.10 and both PHP extensions at 0.12.0. CI now uses three Ubuntu jobs.

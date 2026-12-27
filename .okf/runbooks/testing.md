@@ -32,6 +32,8 @@ Discard the copy after testing. The [five tests](../../tests/Unit/GStreamerPlaye
 
 # CI
 
-[tests.yml](../../.github/workflows/tests.yml) has three Ubuntu 24.04 jobs for PHP 8.4, 8.5 and 8.6. It verifies playback elements and both extension versions before Composer. For a missing element use `gst-inspect-1.0` with the element name from the failing step.
+[tests.yml](../../.github/workflows/tests.yml) runs three jobs: Sequoia, Noble Arm64 and Noble x86. Each runs PHP 8.4, 8.5 and 8.6, NTS and ZTS, through `.github/scripts/cells.sh` on macOS and `.github/scripts/linux-cells.sh` in an `ubuntu:noble` container. Sequoia runs on the runner the variable `RUNNER_MACOS_15` names. Pull requests, and every run while the variable is unset, use GitHub's own. The extensions come from php-io-extensions/tap on macOS and from the php-io-extensions apt repository on Noble.
 
-On main pushes each job can reuse a completed successful default-branch push of the same workflow at the same commit. An uncertain result triggers testing. Pull requests and manual runs always test. Superseded runs cancel per event and ref. Tags skip the test workflow.
+GStreamer is Homebrew's on macOS and Ubuntu's own on Noble, where the clip also needs `gstreamer1.0-libav`. Both scripts check the fixture, the playback elements and both extensions before Composer. For a missing element use `gst-inspect-1.0` with the element name from the failing step. A skipped test fails its PHP. Every PHP runs even after one fails.
+
+A push to main reuses a completed successful default-branch push of the same workflow at the same commit. An uncertain result triggers testing. Pull requests and manual runs always test. Superseded runs cancel per event and ref. Tags skip the test workflow.
